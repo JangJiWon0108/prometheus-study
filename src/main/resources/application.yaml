@@ -1,0 +1,26 @@
+server:
+  port: 8087
+
+spring:
+  application:
+    name: prometheus
+
+management:
+  endpoints:
+    web:
+      # 노출할 엔드포인트 목록
+      # prometheus : Prometheus에서 사용할 수 있는 형식으로 메트릭을 노출하는 엔드포인트이며,
+      #             `/actuator/prometheus` 에서 Prometheus 형식으로 메트릭 데이터를 제공하며,
+      #             Prometheus 서버에서 이 엔드포인트를 주기적으로 스크랩하여 메트릭을 수집 (prometheus.yml 에 등록)
+      exposure:
+        include: health,info,metrics,prometheus
+    metrics:
+      enabled: true       # Actuator 메트릭 기능 활성화
+      prometheus:
+        enabled: true     # Prometheus 형식으로 메트릭을 노출할 수 있는 기능을 활성화
+
+
+logging:
+  level:
+    org.springframework.boot: DEBUG
+    org.springframework.web: DEBUG
